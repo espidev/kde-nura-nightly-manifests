@@ -8,3 +8,7 @@ add_makedep plasma-keyboard libpinyin-dev
 add_makedep plasma-keyboard libchewing-dev
 add_makedep plasma-keyboard anthy-dev
 add_makedep plasma-keyboard libhangul-dev
+
+# plasma-keyboard: the floating keyboard (plasma-keyboard!203, "virtualkeyboard: Introduce floating
+# mode") uses layer-shell-qt. Harmless before it lands; upstream's APKBUILD needs it after.
+add_makedep plasma-keyboard layer-shell-qt-dev
