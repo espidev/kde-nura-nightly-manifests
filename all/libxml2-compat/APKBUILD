@@ -3,6 +3,10 @@
 # can't be installed, so neither can whatever builds against them. This provides libxml2.so.2
 # next to libxml2 2.15: Alpine 3.23's libxml2 2.13.9-r2, its security patches included, with
 # only the shared library packaged. Remove this once nothing in edge needs so:libxml2.so.2.
+#
+# Channel runs build its own group's branch: set it to 2.13 in the channel's branches (that
+# branch ends at the v2.13.9 release).
+# group=libxml2-compat
 pkgname=libxml2-compat
 pkgver=2.13.9
 pkgrel=0
@@ -10,7 +14,7 @@ pkgdesc="XML parsing library, version 2 (libxml2.so.2 only, for packages not yet
 url="https://gitlab.gnome.org/GNOME/libxml2"
 arch="all"
 license="MIT"
-makedepends="zlib-dev xz-dev"
+makedepends="zlib-dev xz-dev autoconf automake libtool"
 # The same source and patches pass Alpine 3.23's checks; this only repackages the library.
 options="!check"
 source="https://download.gnome.org/sources/libxml2/${pkgver%.*}/libxml2-$pkgver.tar.xz
@@ -34,6 +38,12 @@ source="https://download.gnome.org/sources/libxml2/${pkgver%.*}/libxml2-$pkgver.
 	CVE-2026-1757.patch
 	"
 builddir="$srcdir/libxml2-$pkgver"
+
+prepare() {
+	default_prepare
+	# A git checkout has no configure (the release tarball does)
+	NOCONFIGURE=1 ./autogen.sh
+}
 
 build() {
 	# As Alpine 3.23 configures it, minus the static library and the Python bindings
